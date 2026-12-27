@@ -1,0 +1,30 @@
+EduCRM video narration
+
+The time shows when each line starts. Read it aloud if you want to record your own voice.
+
+0:00  This is EduCRM, built for the NOVA '26 AI Hackathon. All students shown are invented.
+0:07  First, security. A password is not enough. This computer must be registered before anyone can sign in.
+0:14  The browser now holds a key that cannot be copied. The server also checks the office network.
+0:19  Here is the page a student sees. Nisha starts a live chat and asks about the MBA.
+0:26  Rohan is a team lead. He sees who has no counsellor, and who is waiting for a reply.
+0:32  Nisha is already in the queue.
+0:35  EduCRM suggests a counsellor by programme, campus, language and workload, and shows the reason.
+0:42  The inbox shows one row for each student, whichever channel they use. Rohan replies here.
+0:50  Nisha gets the answer straight away.
+0:53  WhatsApp, SMS, email, calls and video are simulated here, but they pass through a real gateway.
+0:59  A message sent twice is saved only once.
+1:02  A message that was changed on the way is refused.
+1:05  Now chat and WhatsApp sit together on one student timeline.
+1:09  Phone numbers stay hidden. To see one, staff must give a reason.
+1:13  It hides again after thirty seconds, and the reveal is recorded.
+1:19  Ananya is a counsellor. She sees only her own students, and what to do next.
+1:24  The pipeline follows each student from first enquiry to enrolment. She drags a card to the next stage.
+1:33  Priya is the admissions manager. She sees totals and trends, but cannot open any student.
+1:40  Arvind runs IT. Every view and change is logged.
+1:44  Here is the phone reveal, with its reason.
+1:47  This check shows that nobody has changed the log.
+1:50  Would an address outside the office get in?
+1:53  No. It is refused.
+1:55  If a laptop is lost, IT withdraws it here.
+1:59  It is signed out at once, and even the right password no longer works.
+2:03  EduCRM. One timeline for every student, open only to the right people. Thank you.

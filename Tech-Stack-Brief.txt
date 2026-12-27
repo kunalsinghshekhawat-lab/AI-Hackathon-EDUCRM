@@ -1,0 +1,14 @@
+EduCRM tech stack brief (paste into the form)
+
+Languages: TypeScript, SQL, CSS
+Frontend: React 19, own design system
+Backend: Node.js, zod for input validation
+Database: SQLite, filled with synthetic data. A PostgreSQL 16 schema with row-level security is written and tested
+Security: registered device keys (Web Crypto, ECDSA P-256), office network check on every staff request, AES-256-GCM for contacts, HMAC-SHA-256 for the gateway and audit trail
+Channels: website form, live chat and walk-ins work. WhatsApp, SMS, email, phone and video providers are simulated through the gateway
+Hosting: GitHub Pages. The live link is one web page (index.html) that runs the same code inside the browser, so its security rules are a demonstration. The server edition in the repository enforces them
+Testing: Node test runner, Playwright
+AI models in the product: none, so no student data goes to an AI service
+AI used to build it: Claude by Anthropic, for research, code, tests and documents
+
+Test login: not needed. Press "Register this browser", then choose a demo account.
