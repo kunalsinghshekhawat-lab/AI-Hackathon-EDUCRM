@@ -1,0 +1,16 @@
+# Optional: runs the server edition on Render. Synthetic data only: the office network rule is open so judges can reach it.
+services:
+  - type: web
+    name: educrm-demo
+    runtime: node
+    rootDir: source-code
+    plan: free
+    buildCommand: "true"
+    startCommand: node --disable-warning=ExperimentalWarning dist/server.mjs --demo
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "24" }
+      - { key: HOST, value: 0.0.0.0 }
+      - { key: OFFICE_CIDRS, value: "0.0.0.0/0,::/0" }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: SECURE_COOKIES, value: "true" }

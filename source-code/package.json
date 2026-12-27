@@ -1,0 +1,34 @@
+{
+  "name": "educrm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduCRM for the NOVA '26 AI Hackathon. Synthetic data only.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "demo": "node --disable-warning=ExperimentalWarning dist/server.mjs --demo",
+    "start": "node --disable-warning=ExperimentalWarning dist/server.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/build.mjs && node --test tests/unit.test.mjs tests/integration.test.mjs",
+    "test:page": "node --test tests/page.test.mjs && node tests/e2e.mjs --page",
+    "test:e2e": "node --disable-warning=ExperimentalWarning tests/e2e.mjs",
+    "test:rls": "bash tests/rls.sh",
+    "scan": "node scripts/scan.mjs",
+    "report": "node scripts/report.mjs",
+    "docs:api": "node scripts/api-docs.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.2",
+    "hash.js": "1.1.7",
+    "playwright": "1.63.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "5.7.0",
+    "typescript": "6.0.3",
+    "zod": "3.25.76"
+  }
+}

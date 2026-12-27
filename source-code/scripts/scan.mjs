@@ -1,0 +1,12 @@
+// Repository checks: secrets, dangerous code patterns, real-looking contact data, and runtime dependencies.
+import * as fs from "node:fs"; import * as path from "node:path";
+const files = []; (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { if (["node_modules", "data", "dist", ".git", "test-results", "fonts"].includes(f.name)) continue; const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (/\.(ts|tsx|mjs|js|sql|md|json|yml|yaml|sh|bat|html|css|example|toml)$|Dockerfile/.test(f.name)) files.push(p); } })(".");
+const rules = [
+  ["Private key", /-----BEGIN [A-Z ]*PRIVATE KEY/], ["Cloud access key", /AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{24,}/], ["Assigned secret", /(password|secret|api_?key|token)\s*[:=]\s*["'][A-Za-z0-9+/_-]{16,}["']/i],
+  ["Raw HTML sink", /dangerouslySetInnerHTML|\.innerHTML\s*=|insertAdjacentHTML|document\.write/, /\.(ts|tsx)$/], ["Dynamic code", /\beval\(|new Function\(/, /\.(ts|tsx)$/], ["Shell from server", /child_process/, /server\/src/], ["Browser storage of data", /localStorage/, /web\/src/],
+  ["Diallable Indian mobile number", /(?<!\d)(\+91[ -]?)?[6-9]\d{9}(?!\d)/, /\.(ts|tsx|sql|md)$/], ["Unparameterised SQL from a request", /`[^`]*(SELECT|UPDATE|INSERT|DELETE)[^`]*\$\{(r\.body|r\.q|q\.|i\.)/, /server\/src/]];
+// Reviewed findings that are safe, each with its reason.
+const allow = [["server/src/students.ts", "SORT[q.sort", "the value only selects from a fixed list of ORDER BY clauses"], ["tests/integration.test.mjs", "test-webhook-secret", "made-up value used by a throwaway test server"]];
+let bad = 0; for (const f of files) if (f !== path.join("scripts", "scan.mjs")) fs.readFileSync(f, "utf8").split("\n").forEach((l, i) => { for (const [n, re, only] of rules) if (re.test(l) && (!only || only.test(f)) && !allow.some(([a, t]) => f === a && l.includes(t))) { bad++; console.log(`${f}:${i + 1}  ${n}: ${l.trim().slice(0, 110)}`); } });
+const deps = Object.keys(JSON.parse(fs.readFileSync("package.json", "utf8")).dependencies ?? {}), ext = [...fs.readFileSync("dist/server.mjs", "utf8").matchAll(/^import .* from "([^"]+)";$/gm)].map((m) => m[1]).filter((x) => !x.startsWith("node:"));
+console.log(`${files.length} files checked, ${bad} findings (${allow.length} reviewed and allowed). Runtime dependencies to install: ${deps.length}. Non-Node imports left in the server bundle: ${ext.length}.`); process.exit(bad || ext.length ? 1 : 0);
